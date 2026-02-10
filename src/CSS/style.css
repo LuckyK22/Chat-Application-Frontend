@@ -1,0 +1,373 @@
+/* ========================================
+   VIDEO CALL MODAL
+   ======================================== */
+
+.video-call-modal .ant-modal {
+    max-width: 100%;
+}
+
+.video-call-modal .ant-modal-content {
+    background: #000 !important;
+    padding: 0;
+    border-radius: 16px;
+}
+
+.video-call-container {
+    position: relative;
+    width: 100%;
+    height: 90vh;
+    background: #0a0e1a;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.video-call-container.fullscreen {
+    height: 100vh;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.call-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 30px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+.call-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.call-participant {
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.call-duration {
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.fullscreen-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.fullscreen-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ========================================
+   VIDEO AREA
+   ======================================== */
+
+.video-area {
+    position: relative;
+    flex: 1;
+    background: #000;
+    overflow: hidden;
+}
+
+/* Remote video (main/background) */
+.remote-video-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0a0e1a;
+}
+
+.remote-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-placeholder {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 4px solid #6366f1;
+}
+
+.avatar-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-placeholder p {
+    color: #94a3b8;
+    font-size: 18px;
+}
+
+/* ========================================
+   LOCAL VIDEO PIP (DRAGGABLE & RESIZABLE)
+   ======================================== */
+
+.local-video-pip {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 3px solid rgba(168, 85, 247, 0.8);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    z-index: 15;
+    background: #1a1a1a;
+    user-select: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.local-video-pip:hover {
+    border-color: rgba(168, 85, 247, 1);
+    box-shadow: 0 12px 40px rgba(168, 85, 247, 0.4);
+}
+
+.local-video-pip.dragging {
+    border-color: rgba(34, 197, 94, 1);
+    box-shadow: 0 12px 40px rgba(34, 197, 94, 0.4);
+    cursor: grabbing !important;
+}
+
+.local-video-pip.resizing {
+    border-color: rgba(59, 130, 246, 1);
+    box-shadow: 0 12px 40px rgba(59, 130, 246, 0.4);
+}
+
+.local-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.local-video.mirror {
+    transform: scaleX(-1);
+}
+
+.video-off-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(30, 41, 59, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.video-off-icon {
+    font-size: 48px;
+    color: #64748b;
+}
+
+.pip-label {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    z-index: 3;
+    pointer-events: none;
+    backdrop-filter: blur(10px);
+}
+
+/* Resize handle */
+.resize-handle {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 32px;
+    height: 32px;
+    background: rgba(168, 85, 247, 0.9);
+    border-radius: 12px 0 12px 0;
+    cursor: nwse-resize;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+}
+
+.resize-handle:hover {
+    background: rgba(168, 85, 247, 1);
+}
+
+.resize-icon {
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+/* ========================================
+   CONTROLS
+   ======================================== */
+
+.call-controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+    z-index: 10;
+}
+
+.controls-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.control-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.control-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.1);
+}
+
+.control-btn:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.control-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.control-btn.active {
+    background: rgba(239, 68, 68, 0.9);
+}
+
+.control-btn.active:hover {
+    background: rgba(239, 68, 68, 1);
+}
+
+.end-call-btn {
+    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    width: 64px;
+    height: 64px;
+}
+
+.end-call-btn:hover {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    box-shadow: 0 8px 24px rgba(220, 38, 38, 0.5);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 768px) {
+    .video-call-container {
+        height: 100vh;
+    }
+
+    .call-header {
+        padding: 15px 20px;
+    }
+
+    .call-participant {
+        font-size: 18px;
+    }
+
+    .local-video-pip {
+        /* Smaller on mobile */
+        max-width: 140px !important;
+        max-height: 105px !important;
+    }
+
+    .controls-wrapper {
+        gap: 15px;
+    }
+
+    .control-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .end-call-btn {
+        width: 56px;
+        height: 56px;
+    }
+
+    .resize-handle {
+        width: 24px;
+        height: 24px;
+    }
+
+    .resize-icon {
+        font-size: 14px;
+    }
+}
+
+/* Prevent text selection while dragging */
+.local-video-pip.dragging,
+.local-video-pip.resizing {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+}
+
+/* Smooth transitions */
+.local-video-pip:not(.dragging):not(.resizing) {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
